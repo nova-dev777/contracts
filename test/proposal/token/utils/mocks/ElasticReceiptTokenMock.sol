@@ -3,7 +3,10 @@ pragma solidity ^0.8.13;
 
 import {ERC20} from "@oz/token/ERC20/ERC20.sol";
 
-import "src/proposal/token/ElasticReceiptToken.sol";
+import {
+    ElasticReceiptToken,
+    ElasticReceiptTokenBase
+} from "src/proposal/token/ElasticReceiptToken.sol";
 
 contract ElasticReceiptTokenMock is ElasticReceiptToken {
     // The token's underlier.
@@ -22,7 +25,7 @@ contract ElasticReceiptTokenMock is ElasticReceiptToken {
     function _supplyTarget()
         internal
         view
-        override(ElasticReceiptToken)
+        override(ElasticReceiptTokenBase)
         returns (uint)
     {
         return ERC20(underlier).balanceOf(address(this));
