@@ -60,13 +60,6 @@ contract BondingCurveFundingManagerMock is BondingCurveFundingManagerBase {
         // Integration tests using the actual Formula can be found in the BancorFormulaFundingManagerTest.t.sol
         return _depositAmount;
 
-        /* uint32 connectorWeight = 1000; // Mock value, needs to be calculated
-        return formula.calculatePurchaseReturn(
-            totalSupply(),
-            __Module_orchestrator.token().balanceOf(address(this)),
-            connectorWeight,
-            _depositAmount
-        ); */
     }
 
     //--------------------------------------------------------------------------
