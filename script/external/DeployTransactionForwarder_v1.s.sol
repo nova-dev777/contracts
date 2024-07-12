@@ -2,8 +2,6 @@ pragma solidity ^0.8.0;
 
 import "forge-std/Script.sol";
 
-import {InverterBeacon_v1} from "src/proxies/InverterBeacon_v1.sol";
-import {InverterBeaconProxy_v1} from "src/proxies/InverterBeaconProxy_v1.sol";
 import {TransactionForwarder_v1} from
     "src/external/forwarder/TransactionForwarder_v1.sol";
 
@@ -20,8 +18,8 @@ contract DeployTransactionForwarder_v1 is Script {
     uint deployerPrivateKey = vm.envUint("ORCHESTRATOR_ADMIN_PRIVATE_KEY");
     address deployer = vm.addr(deployerPrivateKey);
 
-    /// @notice Creates the implementation, beacon and proxy of the transactionForwarder
-    /// @return implementation The implementation of the TransactionForwarder_v1 that will be referenced in the beacon
+    /// @notice Creates the implementation of the transactionForwarder
+    /// @return implementation The implementation of the TransactionForwarder_v1
     function run() external returns (address implementation) {
         vm.startBroadcast(deployerPrivateKey);
         {
